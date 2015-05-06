@@ -296,6 +296,18 @@ Examples:
     $str = 'This is a really long string with no variables for the parser to find.'
     $str = 'This is a string with '. $embedded .' '. $variables .'.';
 
+### Long strings
+
+If you need to define a long string, like a portion of HTML, use the heredoc syntax. This will be a lot easier than worrying about quotes.
+
+Example:
+
+    $html = <<<EOT
+    <a href="http://www.google.com/">
+    	<img src="image.jpg" alt="Cat doing something hilarious" title="Cat doing something hilarious" />
+    </a>
+    EOT;
+
 ### Associative Array Keys
 
 In PHP, it's possible to use a literal string as a key to an associative array without quoting that string. We don't want to do this; the string should always be quoted to avoid confusion and it will generate a PHP notice for an uninitialized constant. Note that this is only when we're using a literal, not when we're using a variable.
