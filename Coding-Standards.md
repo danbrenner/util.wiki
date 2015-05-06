@@ -1,4 +1,4 @@
-This is an overview of the coding standards we use for all code here at Talent Inc. All new code added to the system should adhere to these standards, unless there is a compelling reason not to do so.
+This is an overview of the coding standards I prefer. All new code should adhere to these standards, unless there is a compelling reason not to do so.
 Unsurprisingly, the level of conformance of existing code in the system varies. When making changes to existing code, please ensure that any code added conforms to these standards, but avoid reformatting existing code unless required as part of the update.
 
 Code in external libraries should not be modified unless absolutely necessary.
@@ -296,18 +296,6 @@ Examples:
     $str = 'This is a really long string with no variables for the parser to find.'
     $str = 'This is a string with '. $embedded .' '. $variables .'.';
 
-### Long strings
-
-If you need to define a long string, like a portion of HTML, use the heredoc syntax. This will be a lot easier than worrying about quotes.
-
-Example:
-
-    $html = <<<EOT
-    <a href="http://www.google.com/">
-    	<img src="image.jpg" alt="Cat doing something hilarious" title="Cat doing something hilarious" />
-    </a>
-    EOT;
-
 ### Associative Array Keys
 
 In PHP, it's possible to use a literal string as a key to an associative array without quoting that string. We don't want to do this; the string should always be quoted to avoid confusion and it will generate a PHP notice for an uninitialized constant. Note that this is only when we're using a literal, not when we're using a variable.
@@ -409,3 +397,4 @@ Example:
 
     /* Good */
     $GLOBALS['variable'] = 'hello';
+
